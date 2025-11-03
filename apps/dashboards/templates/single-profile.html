@@ -1,0 +1,188 @@
+{% include "header.html" %}
+		<!-- Main content Start -->
+        <div class="main-content">
+            <!-- Profile Section -->
+            <section  class="profile-section orange-color mt-100 pt-100 pb-100 md-pt-70 md-pb-70">
+                <div class="container">
+                  <h2 style="color: #ff5421">Members Profile</h2>
+                    <div id="user-profile-container" class="row clearfix">
+                        <!-- Image Section -->
+                        <div class="image-column col-lg-5 md-mb-50">
+                            <div class="inner-column mb-50 md-mb-0">
+                                <div class="image">
+                                    <img id="profile-photo" src="" alt="" />
+                                </div>
+                                <div class="team-content text-center">
+                                    <h3 id="profile-name">-</h3>
+                                    <div id="profile-designation" class="text">-</div>
+                                    <ul class="personal-info">
+                                        <li class="email">
+                                            <span><i class="glyph-icon flaticon-email"></i> </span>
+                                            <a id="profile-email" href="mailto:info@yourwebsite.com">-</a>
+                                        </li>
+                                        <li class="phone">
+                                            <span><i class="glyph-icon flaticon-call"></i></span>
+                                            <a id="profile-phone" href="tel:+088-589-8745">-</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="social-box">
+                                    <a id="profile-facebook" href="#" class="fa fa-facebook-square">-</a>
+                                    <a id="profile-linkedin" href="#" class="fa fa-linkedin-square">-</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content Section -->
+                        <div class="content-column col-lg-7 pl-60 pt-50 md-pl-15 md-pt-0">
+                            <div class="inner-column">
+
+                                <h2>No User Found!</h2>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+        <!-- Main content End -->
+
+{% include "footer.html" %}
+
+<script>
+  function getUserIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('userId');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+      const userId = getUserIdFromUrl();
+      if (userId) {
+          loadUserProfile(userId);
+      } else {
+          console.error("No userId found in URL.");
+          $('#user-profile-container').html('<p>Invalid user profile.</p>');
+      }
+  });
+
+  function loadUserProfile(userId) {
+    var BASE_URL = "{{ BASE_URL }}";
+      $.ajax({
+          url: BASE_URL + `/profile/api/userProfiles/${userId}/`,
+          type: 'GET', // HTTP method
+          dataType: 'json', // Expected data format
+          success: function(profile) {
+              // Handle profile image
+              var ImgUrl = "{% static 'assets/images/team/icon/3.png' %}"; // Default male image
+              if (profile.gender == 'Female'){
+                  ImgUrl = "{% static 'assets/images/team/icon/2.png' %}"; // Default female image
+              }
+              if (profile.photo != null && profile.photo !== '') {
+                  ImgUrl = profile.photo;
+              }
+              if (ImgUrl.startsWith('http://')) {
+                  ImgUrl = ImgUrl.replace('http://infsaa.org:5050', 'https://infsaa.org');
+              }
+
+              // Default values if any field is null or empty
+              profile.name = profile.full_name || '-';
+              profile.designation = profile.designation || '-';
+              //profile.occupation = profile.occupation || '-';
+              profile.organization = profile.organization || '-';
+              //profile.infs_batch = profile.infs_batch || '-';
+              profile.du_session = profile.du_session || '-';
+              profile.hall = profile.hall || '-';
+              profile.email = profile.email || '-';
+              //profile.blood_group = profile.blood_group || '-';
+              profile.present_address = profile.present_address || '-';
+              profile.permanent_address = profile.permanent_address || '-';
+              profile.degree_earned = profile.degree_earned || '-';
+              //profile.father_name = profile.father_name || '-';
+              //profile.mother_name = profile.mother_name || '-';
+              profile.facebook = profile.facebook || '';
+              profile.profile_id = profile.profile_id || '';
+              profile.details = profile.details || '';
+
+              //profile.linkedin = profile.linkedin || '';
+
+              // Clear the container and insert the new profile data
+              $('#user-profile-container').html(`
+                  <div class="image-column col-lg-5 md-mb-50">
+                      <div class="inner-column mb-50 md-mb-0">
+                          <div class="image">
+                              <img src="${ImgUrl}" alt="Profile Photo" />
+                          </div>
+                          <div class="team-content text-center">
+                              <h3>${profile.name}</h3>
+                              <div class="text">${profile.designation}</div>
+                              <ul class="personal-info">
+                                  <li class="email">
+                                      <span><i class="glyph-icon flaticon-email"></i></span>
+                                      <a href="mailto:${profile.email}">${profile.email}</a>
+                                  </li>
+                                  <li class="phone">
+                                      <span><i class="glyph-icon flaticon-call"></i></span>
+                                      <a href="tel:${profile.mobile || 'N/A'}">${profile.mobile || 'N/A'}</a>
+                                  </li>
+                              </ul>
+                          </div>
+                          <div class="social-box">
+                              ${profile.facebook ? `<a href="${profile.facebook}" class="fa fa-facebook-square"></a>` : ''}
+                          </div>
+                      </div>
+                  </div>
+                  <!-- Content Section -->
+                  <div class="content-column col-lg-7 pl-60 pt-50 md-pl-15 md-pt-0">
+                      <div class="inner-column">
+                          <h2 style="color: #ff5421">${profile.name}</h2>
+                          <h4>${profile.designation} at ${profile.organization}</h4>
+                          <table class="student-table">
+                            <h3 style="color: #ff5421">Basic Info</h3>
+                            <tr>
+                              <th class="theme_color">INFSAA ID</th>
+                              <td>${profile.profile_id}</td>
+                          </tr>
+                          <tr>
+                              <th class="theme_color">Batch</th>
+                              <td>${profile.du_session}</td>
+                          </tr>
+                          <tr>
+                              <th class="theme_color">Hall</th>
+                              <td>${profile.hall}</td>
+                          </tr>
+                          <tr>
+                              <th class="theme_color">Present Address</th>
+                              <td>${profile.present_address}</td>
+                          </tr>
+                          <tr>
+                              <th class="theme_color">Permanent Address</th>
+                              <td>${profile.permanent_address}</td>
+                          </tr>
+                          <tr>
+                              <th class="theme_color">Degree Earned</th>
+                              <td>${profile.degree_earned}</td>
+                          </tr>
+                          <tr>
+                              <th class="theme_color">Facebook</th>
+                              <td><a href="${profile.facebook}" target="_blank">${profile.facebook}</a></td>
+                          </tr>
+                      </table>
+                      <div class="btn-part">
+                            <a class="readon orange-btn transparent" href="http://127.0.0.1:8000/profile/api/generate_membership_card/${profile.id}/">Click To Download Membership Card</a>
+                      </div>
+                          <h5>About ${profile.name}</h5>
+                          <p>${profile.details}</p>
+                      </div>
+                  </div>
+              `);
+          },
+          error: function(xhr, status, error) {
+              console.error("An error occurred: " + status + " " + error);
+              $('#user-profile-container').html('<h2>Failed to load user profile.</h2>');
+          }
+      });
+  }
+
+
+</script>

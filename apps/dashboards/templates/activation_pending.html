@@ -1,0 +1,28 @@
+{% include "header.html" %}
+
+
+<div class="contact-page-section pt-200 pb-200">
+  <div class="container text-center">
+    <h2 style="color: #ff5421;">Welcome to INFSAA.</h2>
+  </div>
+  <div>
+    <h4 class="text-center">
+      {% comment %} INFSAA Member Confirmation Mail has been sent to your mail address. {% endcomment %}
+      <br>
+      {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="alert {{ message.tags }}">
+            {{ message }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    </h4>
+    <div>
+    </div>
+  </div>
+</div>
+
+
+{% include "footer.html" %}

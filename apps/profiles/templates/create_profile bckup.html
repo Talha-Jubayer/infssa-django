@@ -1,0 +1,498 @@
+{% extends layout_path %}
+
+{% load static %}
+{% load i18n %}
+
+{% block title %}Create Profile{% endblock %}
+
+{% block vendor_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'vendor/libs/bs-stepper/bs-stepper.css' %}" />
+<link rel="stylesheet" href="{% static 'vendor/libs/bootstrap-select/bootstrap-select.css' %}" />
+<link rel="stylesheet" href="{% static 'vendor/libs/flatpickr/flatpickr.css' %}" />
+<link rel="stylesheet" href="{% static 'vendor/libs/select2/select2.css' %}" />
+
+<link rel="stylesheet" href="{% static 'assets/vendor/libs/quill/typography.css' %}" />
+<link rel="stylesheet" href="{% static 'assets/vendor/libs/quill/katex.css' %}" />
+<link rel="stylesheet" href="{% static 'assets/vendor/libs/quill/editor.css' %}" />
+{% endblock vendor_css %}
+
+{% block vendor_js %}
+{{ block.super }}
+<script src="{% static 'vendor/libs/bs-stepper/bs-stepper.js' %}"></script>
+<script src="{% static 'vendor/libs/bootstrap-select/bootstrap-select.js' %}"></script>
+<script src="{% static 'vendor/libs/select2/select2.js' %}"></script>
+<script src="{% static 'vendor/libs/moment/moment.js' %}"></script>
+<script src="{% static 'vendor/libs/flatpickr/flatpickr.js' %}"></script>
+<script src="{% static 'assets/vendor/libs/quill/katex.js' %}"></script>
+<script src="{% static 'assets/vendor/libs/quill/quill.js' %}"></script>
+{% endblock vendor_js %}
+
+{% block page_js %}
+{{ block.super }}
+<script src="{% static 'js/form-wizard-icons.js' %}"></script>
+{% endblock page_js %}
+
+
+{% block content %}
+{% include "navbar_front.html" %}
+<div class="container">
+  <h4 class="py-3 mb-4">
+    <span class="text-muted fw-light">{% translate "Account" %} /</span> {% translate "Details" %}
+
+    <a href="/"><button id="btnSubmit" class="btn btn-primary ml-20" >Back to HomePage</button></a>
+
+  </h4>
+
+  <h3>
+    {% if messages %}
+  <span class="messages">
+    {% for message in messages %}
+      <span{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</span>
+    {% endfor %}
+  </span>
+{% endif %}
+  </h3>
+
+    <div class="col-12">
+      <div class="bs-stepper vertical wizard-modern wizard-modern-vertical-icons-example mt-2">
+        <div class="bs-stepper-header">
+          <div class="step" data-target="#account-details-vertical-modern">
+            <button type="button" class="step-trigger">
+              <span class="bs-stepper-circle">
+                <i class="ti ti-user"></i>
+              </span>
+              <span class="bs-stepper-label">
+                <span class="bs-stepper-title">Basic Info</span>
+                <span class="bs-stepper-subtitle">Setup Account Details</span>
+              </span>
+            </button>
+          </div>
+          <div class="line"></div>
+          <div class="step" data-target="#additional-info-vertical-modern">
+            <button type="button" class="step-trigger">
+              <span class="bs-stepper-circle">
+                <i class="ti ti-file-description"></i>
+              </span>
+              <span class="bs-stepper-label">
+                <span class="bs-stepper-title">Additional Info</span>
+                <span class="bs-stepper-subtitle">Add Additional info</span>
+              </span>
+            </button>
+          </div>
+          <div class="line"></div>
+          <div class="step" data-target="#academic-info-vertical-modern">
+            <button type="button" class="step-trigger">
+              <span class="bs-stepper-circle">
+                <i class="ti ti-file"></i>
+              </span>
+              <span class="bs-stepper-label">
+                <span class="bs-stepper-title">Academic Info</span>
+                <span class="bs-stepper-subtitle">Add Academic info</span>
+              </span>
+            </button>
+          </div>
+          <div class="line"></div>
+          <div class="step" data-target="#career-info-vertical-modern">
+            <button type="button" class="step-trigger">
+              <span class="bs-stepper-circle"><i class="ti ti-ad-2"></i>
+              </span>
+              <span class="bs-stepper-label">
+                <span class="bs-stepper-title">Career Info</span>
+                <span class="bs-stepper-subtitle">Add Career Info</span>
+              </span>
+            </button>
+          </div>
+          {% comment %} <div class="line"></div>
+          <div class="step" data-target="#membership-info-vertical-modern">
+            <button type="button" class="step-trigger">
+              <span class="bs-stepper-circle"><i class="ti ti-ad-2"></i>
+              </span>
+              <span class="bs-stepper-label">
+                <span class="bs-stepper-title">Executive Info</span>
+                <span class="bs-stepper-subtitle">Executive Committee Info</span>
+              </span>
+            </button>
+          </div> {% endcomment %}
+          <div class="line"></div>
+          <div class="step" data-target="#social-links-vertical-modern">
+            <button type="button" class="step-trigger">
+              <span class="bs-stepper-circle"><i class="ti ti-brand-facebook"></i>
+              </span>
+              <span class="bs-stepper-label">
+                <span class="bs-stepper-title">Social Media</span>
+                <span class="bs-stepper-subtitle">Add Social Link</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <form id="profileDetails" class="mb-3" action="{% url 'profile' %}" method="POST">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          {% comment %}
+          {% for field in form %}
+              <div class="form-group">
+                  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+                  {% if field.errors %}
+                      <div class="form-errors">
+                          {% for error in field.errors %}
+                              <p style="color:red;">{{ error }}</p>
+                          {% endfor %}
+                      </div>
+                  {% endif %}
+              </div>
+          {% endfor %} {% endcomment %}
+        <div class="bs-stepper-content">
+            <!-- Account Details -->
+            <div id="account-details-vertical-modern" class="content">
+              <div class="content-header mb-3">
+                <h6 class="mb-0">Account Details</h6>
+                <small>Enter Your Account Details.</small>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="name">Username</label>
+                  <input type="text" id="name" name="name" class="form-control" placeholder="Enter Your Name" />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="email">Email</label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="test@email.com" />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="mobile" class="col-md-2 col-form-label">Mobile Number</label>
+                  <input class="form-control" type="tel" placeholder="01*********" name="mobile" id="mobile"/>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" class="form-label" for="date_of_birth">Date of Birth</label>
+                  <input type="date" class="form-control" placeholder="Day-Month-Year" id="date_of_birth" name="date_of_birth" />
+                </div>
+                {% comment %} <div id="full-editor">
+                  <h6>Quill Rich Text Editor</h6>
+                  <p>Cupcake ipsum dolor sit amet. Halvah cheesecake chocolate bar gummi bears cupcake. Pie macaroon bear claw. Soufflé I love candy canes I love cotton candy I love.</p>
+                </div> {% endcomment %}
+
+                <div class="col-12 d-flex">
+                  <label class="form-label" for="info">Bio</label>
+                  <div class="input-group">
+                    <textarea class="form-control" aria-label="Write about yourself" name="details" placeholder="Write about yourself"></textarea>
+                  </div>
+                </div>
+                <div class="col-12 d-flex justify-content-between">
+                  <button class="btn btn-label-secondary btn-prev" disabled> <i class="ti ti-arrow-left me-sm-1"></i>
+                    <span class="align-middle d-sm-inline-block d-none">Previous</span>
+                  </button>
+                  <button class="btn btn-primary btn-next"> <span class="align-middle d-sm-inline-block d-none me-sm-1">Next</span> <i class="ti ti-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+            <!-- Additional info-->
+            <div id="additional-info-vertical-modern" class="content">
+              <div class="content-header mb-3">
+                <h6 class="mb-0">Additional Info</h6>
+                <small>Enter Your Additional Info.</small>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="gender">Gender</label>
+                  <select id="gender" class="select2 form-select" name="gender" data-allow-clear="true">
+                    <option value="Select Gender" disabled selected class="d-none">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="blood_group">Blood Group</label>
+                  <select id="blood_group" class="select2 form-select" name="blood_group" data-allow-clear="true">
+                    <option value="Select Blood Group" disabled selected class="d-none">Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O">O-</option>
+                  </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="father_name">Father's Name</label>
+                    <input type="text" id="father_name" name="father_name" class="form-control" placeholder="Enter Your Father's Name" />
+                    <label class="form-label" for="mother_name">Mother's Name</label>
+                    <input type="text" id="mother_name" name="mother_name" class="form-control" placeholder="Enter Your Mother's Name" />
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="present_address">Present Address</label>
+                    <input type="text" id="present_address" name="present_address" class="form-control" placeholder="Enter Your Present Address" />
+                    <label class="form-label" for="permanent_address">Permanent Address</label>
+                    <input type="text" id="permanent_address" name="permanent_address" class="form-control" placeholder="Enter Your Permanent Address" />
+                  </div>
+                <div class="col-12 d-flex justify-content-between">
+                  <button class="btn btn-label-secondary btn-prev"> <i class="ti ti-arrow-left me-sm-1"></i>
+                    <span class="align-middle d-sm-inline-block d-none">Previous</span>
+                  </button>
+                  <button class="btn btn-primary btn-next"> <span class="align-middle d-sm-inline-block d-none me-sm-1">Next</span> <i class="ti ti-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+            <!-- Personal Info -->
+            <div id="academic-info-vertical-modern" class="content">
+              <div class="content-header mb-3">
+                <h6 class="mb-0">Academic Info</h6>
+                <small>Enter Your Academic Info.</small>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-check-label">Did you graduate from INFS?</label>
+                  <div class="col mt-2" id='yes_no'>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input form-check-input-graduated" type="radio" name="graduation-status" value="yes" id="yes"  required checked/>
+                      <label class="form-check-label" for="yes">Yes (Hons)</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input form-check-input-graduated" type="radio" name="graduation-status" value="no" id="no" />
+                      <label class="form-check-label" for="no">No (MS/M.Sc/M.Phil/Ph.D)</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="hall">Attached Hall</label>
+                  <select id="hall" class="select2 form-select" name="hall" data-allow-clear="true">
+                    <option value="" disabled selected class="d-none"></option>
+                    <option value="Fazlul Huq Muslim Hall">Fazlul Huq Muslim Hall</option>
+                    <option value="Dr. Muhammad Shahidullah Hall">Dr. Muhammad Shahidullah Hall</option>
+                    <option value="Kabi Sufia Kamal Hall">Kabi Sufia Kamal Hall</option>
+                    <option value="Ruqayyah Hall">Ruqayyah Hall</option>
+                    <option value="Shamsun Nahar Hall">Shamsun Nahar Hall</option>
+                    <option value="Amar Ekushey Hall">Amar Ekushey Hall</option>
+                    <option value="Salimullah Muslim Hall">Salimullah Muslim Hall</option>
+                    <option value="Jagannath Hall">Jagannath Hall</option>
+                    <option value="Shahid Sergeant Zahurul Huq Hall">Shahid Sergeant Zahurul Huq Hall</option>
+                    <option value="Surja Sen Hall">Surja Sen Hall</option>
+                    <option value="Haji Muhammad Mohsin Hall">Haji Muhammad Mohsin Hall</option>
+                    <option value="Kabi Jasimuddin Hall">Kabi Jasimuddin Hall</option>
+                    <option value="A.F. Rahman Hall">A.F. Rahman Hall</option>
+                    <option value="Muktijoddha Ziaur Rahman Hall">Muktijoddha Ziaur Rahman Hall</option>
+                    <option value="Jatir Janak Bangabandhu Sheikh Mujibur Rahman Hall">Jatir Janak Bangabandhu Sheikh Mujibur Rahman Hall</option>
+                    <option value="Bangladesh-Kuwait Maitree Hall">Bangladesh-Kuwait Maitree Hall</option>
+                    <option value="Sir P.J. Hartog International Hall">Sir P.J. Hartog International Hall</option>
+                    <option value="Bangamata Sheikh Fazilatunnesa Mujib Hall">Bangamata Sheikh Fazilatunnesa Mujib Hall</option>
+                    <option value="Bijoy Ekattor Hall">Bijoy Ekattor Hall</option>
+                    <option value="Nawab Faizunnessa Chowdhurani Chhatrinibash">Nawab Faizunnessa Chowdhurani Chhatrinibash</option>
+                    <option value="Nabab Foyzunnessa Chowdhurani Hostel">Nabab Foyzunnessa Chowdhurani Hostel</option>
+                    <option value="IBA Hostel">IBA Hostel</option>
+                    <option value="Dr. Qudrat-E-Khuda Hostel">Dr. Qudrat-E-Khuda Hostel</option>
+                    <option value="Shahid Athlet Sultana Kamal Hostel">Shahid Athlet Sultana Kamal Hostel</option>
+                  </select>
+                </div>
+                <div id="infs_batch" class="col-sm-6">
+                  <label class="form-label" for="du_session">INFS Batch</label>
+                  <select id="infs_batch_select" class="select2 form-select" name="du_session" data-allow-clear="true">
+                    <option value="" disabled selected class="d-none"></option>
+                    <option value="1997-98">1997-98 (1st Batch)</option>
+                    <option value="1998-99">1998-99 (2nd Batch)</option>
+                    <option value="1999-00">1999-00 (3rd Batch)</option>
+                    <option value="2000-01">2000-01 (4th Batch)</option>
+                    <option value="2001-02">2001-02 (5th Batch)</option>
+                    <option value="2002-03">2002-03 (6th Batch)</option>
+                    <option value="2003-04">2003-04 (7th Batch)</option>
+                    <option value="2004-05">2004-05 (8th Batch)</option>
+                    <option value="2005-06">2005-06 (9th Batch)</option>
+                    <option value="2006-07">2006-07 (10th Batch)</option>
+                    <option value="2007-08">2007-08 (11th Batch)</option>
+                    <option value="2008-09">2008-09 (12th Batch)</option>
+                    <option value="2009-10">2009-10 (13th Batch)</option>
+                    <option value="2010-11">2010-11 (14th Batch)</option>
+                    <option value="2011-12">2011-12 (15th Batch)</option>
+                    <option value="2012-13">2012-13 (16th Batch)</option>
+                    <option value="2013-14">2013-14 (17th Batch)</option>
+                    <option value="2014-15">2014-15 (18th Batch)</option>
+                    <option value="2015-16">2015-16 (19th Batch)</option>
+                    <option value="2016-17">2016-17 (20th Batch)</option>
+                    <option value="2017-18">2017-18 (21st Batch)</option>
+                    <option value="2018-19">2018-19 (22nd Batch)</option>
+                    <option value="2019-20">2019-20 (23rd Batch)</option>
+                    <option value="2020-21">2020-21 (24th Batch)</option>
+                    <option value="2021-22">2021-22 (25th Batch)</option>
+                    <option value="2022-23">2022-23 (26th Batch)</option>
+                    <option value="2023-24">2023-24 (27th Batch)</option>
+                    <option value="Not-Applicable">Not-Applicable</option>
+                  </select>
+                </div>
+                <div id="degree" class="col-sm-6 select2-primary d-none">
+                  <label class="form-label" for="degree_earned">Degree Earned</label>
+                  <select id="degree_earned" class="select2 form-select" name="degree_earned" data-allow-clear="true">
+                    <option value="" disabled selected class="d-none"></option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="B.S">B.S</option>
+                    <option value="M.Sc">M.Sc</option>
+                    <option value="MS">MS</option>
+                    <option value="M.Phil">M.Phil</option>
+                    <option value="Ph.D">Ph.D</option>
+                  </select>
+                </div>
+                <div id="du_session" class="col-sm-6 d-none">
+                  <label class="form-label" for="du_session">Session</label>
+                  <select id="du_session_select" class="select2 form-select" name="du_session" data-allow-clear="true">
+                    <option value="" disabled selected class="d-none"></option>
+                    <option value="1997-98">1997-98 </option>
+                    <option value="1998-99">1998-99 </option>
+                    <option value="1999-00">1999-00 </option>
+                    <option value="2000-01">2000-01 </option>
+                    <option value="2001-02">2001-02 </option>
+                    <option value="2002-03">2002-03 </option>
+                    <option value="2003-04">2003-04 </option>
+                    <option value="2004-05">2004-05 </option>
+                    <option value="2005-06">2005-06 </option>
+                    <option value="2006-07">2006-07 </option>
+                    <option value="2007-08">2007-08 </option>
+                    <option value="2008-09">2008-09 </option>
+                    <option value="2009-10">2009-10 </option>
+                    <option value="2010-11">2010-11 </option>
+                    <option value="2011-12">2011-12 </option>
+                    <option value="2012-13">2012-13 </option>
+                    <option value="2013-14">2013-14 </option>
+                    <option value="2014-15">2014-15 </option>
+                    <option value="2015-16">2015-16 </option>
+                    <option value="2016-17">2016-17 </option>
+                    <option value="2017-18">2017-18 </option>
+                    <option value="2018-19">2018-19 </option>
+                    <option value="2019-20">2019-20 </option>
+                    <option value="2020-21">2020-21 </option>
+                    <option value="2022-23">2022-23 </option>
+                    <option value="2023-24">2023-24 </option>
+                  </select>
+                </div>
+                <div class="col-12 d-flex justify-content-between">
+                  <button class="btn btn-label-secondary btn-prev"> <i class="ti ti-arrow-left me-sm-1"></i>
+                    <span class="align-middle d-sm-inline-block d-none">Previous</span>
+                  </button>
+                  <button class="btn btn-primary btn-next"> <span class="align-middle d-sm-inline-block d-none me-sm-1">Next</span> <i class="ti ti-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+            <!--Career Info-->
+            <div id="career-info-vertical-modern" class="content">
+              <div class="content-header mb-3">
+                <h6 class="mb-0">Career Info</h6>
+                <small>Enter Your Career Info.</small>
+              </div>
+              <div class="row g-3">
+                {% comment %} <div class="col-sm-6">
+                  <label class="form-check-label">Where are you situated now?</label>
+                  <div class="col mt-2" id='in_out'>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input form-check-input-graduated" type="radio" name="place-status" value="inside" id="inside"  required checked/>
+                      <label class="form-check-label" for="yes">Inside Bangladesh</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input form-check-input-graduated" type="radio" name="place-status" value="outside" id="outside" />
+                      <label class="form-check-label" for="no">Outside Bangladesh</label>
+                    </div>
+                  </div>
+                </div> {% endcomment %}
+                <div class="col-sm-6">
+                  <label class="form-label" for="occupation">Occupation</label>
+                  <input type="text" id="occupation" name="occupation"class="form-control" placeholder="Enter Your Occupation" />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="designatin">Designation</label>
+                  <input type="text" id="designation" name="designation"class="form-control" placeholder="Enter Your Designation" />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="organization">Organization</label>
+                  <input type="text" id="organization" name="organization"class="form-control" placeholder="Enter Your Organization Name" />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="organization_address">Organization Address</label>
+                  <input type="text" id="organization_address" name="organization_address"class="form-control" placeholder="Enter Your Place or Address of posting" />
+                </div>
+                <div class="col-12 d-flex justify-content-between">
+                  <button class="btn btn-label-secondary btn-prev"> <i class="ti ti-arrow-left me-sm-1"></i>
+                    <span class="align-middle d-sm-inline-block d-none">Previous</span>
+                  </button>
+                  <button class="btn btn-primary btn-next"> <span class="align-middle d-sm-inline-block d-none me-sm-1">Next</span> <i class="ti ti-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!--Executive Info-->
+            {% comment %} <div id="membership-info-vertical-modern" class="content">
+              <div class="content-header mb-3">
+                <h6 class="mb-0">Membership Info</h6>
+                <small>Enter Your Membership Info.</small>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-check-label">Are you member of Executive Committee?</label>
+                  <div class="col mt-2" id='yes_no'>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input form-check-input-member" type="radio" name="place-status" value="yes" id="yes"  required checked/>
+                      <label class="form-check-label" for="yes">Yes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input form-check-input-member" type="radio" name="place-status" value="no" id="no" />
+                      <label class="form-check-label" for="no">No</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="com_name">Company Name</label>
+                  <input type="text" id="com_name" name="com_name"class="form-control" placeholder="Enter Your Company Name" />
+                </div>
+                <div class="col-sm-6">
+
+                </div>
+                <div class="col-sm-6">
+
+                </div>
+                <div class="col-12 d-flex justify-content-between">
+                  <button class="btn btn-label-secondary btn-prev"> <i class="ti ti-arrow-left me-sm-1"></i>
+                    <span class="align-middle d-sm-inline-block d-none">Previous</span>
+                  </button>
+                  <button class="btn btn-primary btn-next"> <span class="align-middle d-sm-inline-block d-none me-sm-1">Next</span> <i class="ti ti-arrow-right"></i></button>
+                </div>
+              </div>
+            </div> {% endcomment %}
+
+            <!-- Social Links -->
+            <div id="social-links-vertical-modern" class="content">
+              <div class="content-header mb-3">
+                <h6 class="mb-0">Social Links</h6>
+                <small>Enter Your Social Links.</small>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="photo" class="form-label">Upload Image</label>
+                  <input class="form-control" type="file" id="photo" name="photo">
+                </div>
+                <div class="col-sm-6">
+
+                </div>
+
+                <div class="col-sm-6">
+                  <label for="facebook"   class="form-label" >Facebook</label>
+                  <input type="text" id="facebook" name="facebook" class="form-control" placeholder="https://facebook.com/username" />
+                </div>
+                <div class="col-sm-6">
+                  <label for="linkedin" class="form-label"  >Linkedin</label>
+                  <input type="text" id="linkedin" name="linkedin" class="form-control" placeholder="https://linkedin.com/username" />
+                </div>
+                <div class="col-12 d-flex justify-content-between">
+                  <button class="btn btn-label-secondary btn-prev"> <i class="ti ti-arrow-left me-sm-1"></i>
+                    <span class="align-middle d-sm-inline-block d-none">Previous</span>
+                  </button>
+                  <button id="btnSubmit" class="btn btn-success btn-submit" type="submit">Submit</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% comment %} {% include "footer_front.html" %} {% endcomment %}
+</div>
+{% endblock %}

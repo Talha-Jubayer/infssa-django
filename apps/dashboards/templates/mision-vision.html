@@ -1,0 +1,545 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zxx">
+  <head>
+    <!-- meta tag -->
+    <meta charset="utf-8">
+    <title>INFSAA</title>
+    <meta name="description" content="">
+    <!-- responsive tag -->
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- favicon -->
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/infsaalogbground.png' %}">
+    <!-- Bootstrap v5.0.2 css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <!-- font-awesome css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/font-awesome.min.css' %}">
+    <!-- animate css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/animate.css' %}">
+    <!-- owl.carousel css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/owl.carousel.css' %}">
+    <!-- slick css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/slick.css' %}">
+    <!-- off canvas css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/off-canvas.css' %}">
+    <!-- linea-font css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/fonts/linea-fonts.css' %}">
+    <!-- flaticon css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/fonts/flaticon.css' %}">
+    <!-- magnific popup css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/magnific-popup.css' %}">
+    <!-- Main Menu css -->
+    <link rel="stylesheet" href="{% static 'assets/css/rsmenu-main.css' %}">
+    <!-- spacing css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/rs-spacing.css' %}">
+    <!-- style css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+    <!-- responsive css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/responsive.css' %}">
+
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+<body class="defult-home">
+		<!--Preloader area start here-->
+		<div id="loader" class="loader orange-color">
+		    <div class="loader-container">
+		        <div class='loader-icon'>
+              <img  src="{% static 'assets/images/infsaalogbground.png' %}"  alt="">
+		        </div>
+		    </div>
+		</div>
+		<!--Preloader area End here-->
+    <div class="full-width-header home8-style4 main-home">
+      <!--Header Start-->
+      <header id="rs-header" class="rs-header">
+          <!-- Menu Start -->
+          <div class="menu-area menu-sticky">
+              <div class="container">
+                  <div class="row y-middle">
+                      <div class="col-lg-2">
+                          <div class="logo-cat-wrap">
+                              <div class="logo-part">
+                                  <a href="">
+                                    <img class="normal-logo" src="{% static 'assets/images/infsaalogbground.png' %}" alt="INFSAA">
+                                    <img class="sticky-logo" src="{% static 'assets/images/infsaalogbground.png' %}" alt="INFSAA">
+
+                                  </a>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="col-lg-8 text-end">
+                        <div class="rs-menu-area">
+                            <div class="main-menu">
+                                <div class="mobile-menu">
+                                    <a class="rs-menu-toggle">
+                                        <i class="fa fa-bars"></i>
+                                    </a>
+                                </div>
+                                <nav class="rs-menu">
+                                   <ul class="nav-menu">
+                                      <li class="rs-mega-menu mega-rs menu-item-has-children "> <a href="/">Home</a>
+                                      </li>
+                                       <li class="menu-item-has-children">
+                                           <a href="/about">About</a>
+                                       </li>
+                                       <li class="menu-item-has-children current-menu-item">
+                                          <a href="/mision_vision">Mission & Vision</a>
+                                      </li>
+                                       <li class="menu-item-has-children">
+                                           <a href="/members">Members Directory</a>
+                                       </li>
+
+                                       <li class="menu-item-has-children">
+                                           <a href="/notice">Notice</a>
+
+                                       </li>
+
+                                       <li class="menu-item-has-children">
+                                           <a href="/contact">Contact</a>
+
+                                       </li>
+                                       <li class="menu-item-has-children">
+                                          <a href="/faq">FaQ</a>
+                                   </ul> <!-- //.nav-menu -->
+                                </nav>
+                            </div> <!-- //.main-menu -->
+
+                        </div>
+                      </div>
+                      <div class="col-lg-2 text-end">
+                          <div class="expand-btn-inner">
+                              <ul>
+                                  <li class="user-icon last-icon">
+                                      <a href="/admin/"><i class="fa fa-user" aria-hidden="true"></i>Admin</a>
+                                  </li>
+                              </ul>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </header>
+      <!--Header End-->
+    </div>
+
+		<!-- Main content Start -->
+		<div class="main-content">
+			<!-- Breadcrumbs Start -->
+			<div class="rs-breadcrumbs breadcrumbs-overlay">
+					<div class="breadcrumbs-img">
+            <img src="{% static 'assets/images/breadcrumbs/2.jpg' %}" alt="Breadcrumbs Image">
+					</div>
+					<div class="breadcrumbs-text white-color">
+							<h1 class="page-title">Mission & Vision</h1>
+							<ul>
+								<li>
+									<a class="active" href="/">Home</a>
+								</li>
+								<li>Mision & Vision</li>
+							</ul>
+					</div>
+			</div>
+			<!-- Breadcrumbs End -->
+
+			<!-- About Section Start -->
+			<div id="rs-about" class="rs-about style1 pt-100 pb-100 md-pt-70 md-pb-70">
+				<div class="container">
+					<div class="row align-items-center">
+						<div class="col-lg-6 order-last padding-0 md-pl-15 md-pr-15 md-mb-30">
+							<div class="img-part">
+								<img class="" src="{% static 'assets/images/about/img.jpg' %}" alt="About Image">
+							</div>
+						</div>
+						<div class="col-lg-6 pr-70 md-pr-15">
+							<div class="sec-title">
+								<div class="sub-title orange">About INFSAA</div>
+								<h2 class="title mb-17">Welcome to INFSAA</h2>
+								<div class="bold-text mb-22"> Institute of Nutrition and Food Science Alumni Association (INFSAA) is a non-political, non-aligned, voluntary learned society of the alumni and faculty of the Institute of Nutrition and Food Science, University of Dhaka. It was founded in 2012 by a group of alumni who attended a reunion.</div>
+								<!-- <div class="desc">Lorem ipsum dolor sit amet, consectetur adipisic ing elit, sed eius to mod tempors incididunt ut labore et dolore magna this aliqua  enims ad minim. Lorem ipsum dolor sit amet, consectetur adipisic ing elit, sed eius to mod tempor. Lorem ipsum dolor sit amet</div> -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- About Section End -->
+
+			<!-- CTA Section Start -->
+			<div class="rs-cta style2">
+				<div class="partition-bg-wrap inner-page">
+					<div class="container">
+						<div class="row y-bottom">
+							<div class="col-lg-6 pb-50 md-pt-70 md-pb-70">
+								<div class="video-wrap">
+									<a class="popup-videos" href="#">
+											<!-- <i class="fa fa-start-"></i> -->
+											<h4 class="title mb-0">Take a Tour at INFSAA</h4>
+										</a>
+								</div>
+							</div>
+							<div class="col-lg-6 pl-62 pt-134 pb-150 md-pt-50 md-pb-50 md-pl-15">
+								<div class="sec-title mb-40 md-mb-20">
+										<h2 class="title mb-16">Become a Member</h2>
+										<div class="desc"> Institute of Nutrition and Food Science Alumni Association (INFSAA) is a non-political, non-aligned, voluntary learned society of the alumni and faculty of the Institute of Nutrition and Food Science, University of Dhaka. It was founded in 2012 by a group of alumni who attended a reunion.</div>
+								</div>
+								<div class="btn-part">
+										<a class="readon2 orange" href="/registration">Join Now!</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- CTA Section End -->
+
+			<!-- Counter Section Start -->
+			<div id="rs-counter" class="rs-counter style2-about pt-100 md-pt-70">
+				<div class="container">
+					<div class="row couter-area">
+						<div class="col-md-4 sm-mb-30">
+							<div class="counter-item text-center">
+								<div class="counter-bg">
+									<img src="{% static 'assets/images/counter/bg1.png' %}" alt="Counter Image">
+								</div>
+								<div class="counter-text">
+									<h2 class="rs-count plus">400</h2>
+									<h4 class="title mb-0">Alumni</h4>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4 sm-mb-30">
+							<div class="counter-item text-center">
+								<div class="counter-bg">
+									<img src="{% static 'assets/images/counter/bg2.png' %}" alt="Counter Image">
+								</div>
+								<div class="counter-text">
+									<h2 class="rs-count">21</h2>
+									<h4 class="title mb-0">Member Executive Committee</h4>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="counter-item text-center">
+								<div class="counter-bg">
+									<img src="{% static 'assets/images/counter/bg3.png' %}" alt="Counter Image">
+								</div>
+								<div class="counter-text">
+									<h2 class="rs-count">12</h2>
+									<h4 class="title mb-0">Years of Establishement</h4>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Counter Section End -->
+
+			<!-- About Section Start -->
+			<div class="rs-about style1 pt-100 pb-100 md-pt-70 md-pb-70">
+				<div class="container">
+					<div class="row align-items-center">
+						<div class="col-lg-6 padding-0 md-pl-15 md-pr-15 md-mb-30">
+							<div class="img-part">
+								<img class="" src="{% static 'assets/images/about/banner.jpg' %}" alt="About Image">
+							</div>
+                            <ul class="nav nav-tabs histort-part" id="myTab" role="tablist">
+                                <li class="nav-item tab-btns single-history" role="presentation">
+                                    <a class="nav-link tab-btn active" href="#" id="about-history-tab" data-bs-toggle="tab" data-bs-target="#about-history" role="tab" aria-controls="about-history" aria-selected="true"><span class="icon-part"><i class="flaticon-banknote"></i></span>History</a>
+                                </li>
+                                <li class="nav-item tab-btns single-history" role="presentation">
+                                    <a class="nav-link tab-btn" href="#" id="about-mission-tab" data-bs-toggle="tab" data-bs-target="#about-mission" role="tab" aria-controls="about-mission" aria-selected="false"><span class="icon-part"><i class="flaticon-flower"></i></span>Mission & Vission</a>
+                                </li>
+                                <li class="nav-item tab-btns single-history last-item" role="presentation">
+                                    <a class="nav-link tab-btn" href="#" id="about-admin-tab" data-bs-toggle="tab" data-bs-target="#about-admin" role="tab" aria-controls="about-admin" aria-selected="false"><span class="icon-part"><i class="flaticon-analysis"></i></span>Organizational Structure</a>
+                                </li>
+                            </ul>
+						</div>
+						<div class="col-lg-5 offset-lg-1">
+							<div class="tab-content tabs-content" id="myTabContent">
+                                <div class="tab-pane tab fade show active" id="about-history" role="tabpanel" aria-labelledby="about-history-tab">
+                                    <div class="sec-title mb-25">
+                                        <h2 class="title">INFSAA History</h2>
+                                        <div class="desc">The Institute of Nutrition and Food Science Alumni Association (INFSAA) was founded in 2012 by a group of dedicated alumni from the Institute of Nutrition and Food Science, University of Dhaka, during a reunion event. INFSAA is a non-political, non-aligned, and voluntary society aimed at bringing together alumni and faculty to support and enhance the academic and professional pursuits of the institute. Over the years, INFSAA has grown into a vibrant platform, fostering connections among alumni, facilitating knowledge exchange, and promoting the overall development of its members and the institute.</div>
+                                    </div>
+                                    <!-- <div class="tab-img">
+                                        <img class="" src="assets/images/about/tab1.jpg" alt="Tab Image">
+                                    </div> -->
+                                </div>
+                                <div class="tab-pane fade" id="about-mission" role="tabpanel" aria-labelledby="about-mission-tab">
+                                    <div class="sec-title mb-25">
+                                        <h2 class="title">INFSAA Mission</h2>
+                                        <div class="desc">
+											INFSAA is dedicated to:
+											Strengthening the social and professional bonds among alumni and the Institute of Nutrition and Food Science.
+											Supporting the academic and research activities of the institute by raising funds, offering research grants, and providing financial aid to students.
+											Promoting collaboration among alumni, faculty, and students to contribute to the field of nutrition and food science.
+											<h2>Vision</h2>
+											INFSAA envisions a strong, dynamic network of alumni who contribute to the growth and success of the Institute of Nutrition and Food Science, creating a lasting impact on academic excellence, research innovation, and professional development. Through mutual support and knowledge exchange, INFSAA aims to be a global leader in advancing nutrition and food science education and research.</div>
+                                    </div>
+                                    <!-- <div class="tab-img">
+                                        <img class="" src="assets/images/about/tab2.jpg" alt="Tab Image">
+                                    </div> -->
+                                </div>
+                                <div class="tab-pane fade" id="about-admin" role="tabpanel" aria-labelledby="about-admin-tab">
+                                    <div class="sec-title mb-25">
+                                        <h2 class="title">Organizational Structure</h2>
+                                        <div class="desc">
+											INFSAA operates through two key bodies: the <b>General Assembly (GA)</b> and the <b>Executive Committee (EC)</b>.
+											<br>
+											<b>General Assembly (GA): </b>
+											The General Assembly consists of all alumni with valid membership in INFSAA. It serves as the primary decision-making body for major organizational matters and meets regularly to review and approve proposals.
+											<br>
+											<b>Executive Committee (EC): </b>
+											The Executive Committee is responsible for the management and day-to-day operations of INFSAA. It is composed of elected members, including: <br>
+											President (1),
+											Vice Presidents (2)
+											General Secretary (1),
+											Joint Secretary (1),
+											Treasurer (1),
+											Organizing Secretary (1),
+											Office Secretary (1),
+											International Affairs Secretary (1),
+											Social Welfare and Cultural Secretary (1),
+											Sports Secretary (1),
+											Members (10). <br>
+											The Vice Chancellor of the University of Dhaka serves as the Chief Patron, while the Director of the Institute of Nutrition and Food Science is the Patron. Elections for the Executive Committee are held every two years, with members elected by the General Assembly.
+											<br>
+											The Executive Committee is tasked with organizing events, managing funds, and overseeing all INFSAA activities, ensuring the association's objectives are met effectively.
+										</div>
+                                    <!-- <div class="tab-img">
+                                        <img class="" src="assets/images/about/tab3.jpg" alt="Tab Image">
+                                    </div> -->
+                                </div>
+                            </div>
+						</div>
+					</div>
+                    <!-- Intro Info Tabs-->
+                    <div class="intro-info-tabs">
+
+                    </div>
+				</div>
+			</div>
+			<!-- About Section End -->
+
+			<!-- Testimonial Section Start -->
+			<div class="rs-testimonial style2 pt-100 pb-100 md-pt-70 md-pb-70">
+				<div class="container">
+					<div class="row">
+						<div class="col-lg-5 pr-90 md-pr-15 md-mb-30">
+							<div class="donation-part">
+								<img src="{% static 'assets/images/donor/img2.jpg' %}" alt="">
+								<h3 class="title mb-10">Join us</h3>
+								<div class="desc mb-38">Institute of Nutrition and Food Science Alumni Association (INFSAA)</div>
+								<div class="btn-part">
+										<a class="readon2 orange" href="/registration">Become a Member</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-7 lg-pl-0 ml--15 md-ml-0">
+							<div class="testi-wrap mb-50">
+								<div class="img-part">
+									<img src="{% static 'assets/images/members/president.png' %}" alt="">
+								</div>
+								<div class="content-part new-content pt-12">
+									<div class="desc">""""""""""" """""""""""" """""""""""""""""""" """""""""""""""""""""""" """""""". </div>
+									<div class="info">
+										<h5 class="name">Md. Saimumuzzaman</h5>
+										<div class="designation">President</div>
+									</div>
+								</div>
+							</div>
+							<div class="testi-wrap">
+								<div class="img-part">
+									<img src="{% static 'assets/images/members/Secretary.jpg' %}" alt="">
+
+								</div>
+								<div class="content-part new-content pt-12">
+									<div class="desc">""""""""""" """""""""""" """""""""""""""""""" """""""""""""""""""""""" """""""". </div>
+									<div class="info">
+										<h5 class="name">Mohammad Zahidul Manir	</h5>
+										<div class="designation">Secretary	</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+    	</div>
+        <!-- Main content End -->
+
+        <!-- Footer Start -->
+        <footer id="rs-footer" class="rs-footer home9-style main-home">
+          <div class="footer-top">
+              <div class="container">
+                  <div class="row">
+                      <div class="col-lg-3 col-md-12 col-sm-12 footer-widget">
+                          <div class="footer-logo mb-10">
+                              <a href="index.html"><img src="{% static 'assets/images/infsaalogbground.png' %}" alt=""></a>
+                          </div>
+                            <div class="textwidget white-color pr-60 md-pr-15"><p>Institute of Nutrition and Food Science Alumni Association (INFSAA), University of Dhaka.</p>
+                            </div>
+                            <ul class="footer_social">
+                                <li>
+                                    <a href="#" target="_blank"><span><i class="fa fa-facebook"></i></span></a>
+                                </li>
+                                <li>
+                                    <a href="# " target="_blank"><span><i class="fa fa-twitter"></i></span></a>
+                                </li>
+
+                                <li>
+                                    <a href="# " target="_blank"><span><i class="fa fa-pinterest-p"></i></span></a>
+                                </li>
+                                <li>
+                                    <a href="# " target="_blank"><span><i class="fa fa-google-plus-square"></i></span></a>
+                                </li>
+                                <li>
+                                    <a href="# " target="_blank"><span><i class="fa fa-instagram"></i></span></a>
+                                </li>
+
+                            </ul>
+                      </div>
+                      <div class="col-lg-3 col-md-12 col-sm-12 footer-widget md-mb-50">
+                          <!-- <h3 class="widget-title">Address</h3>
+                          <ul class="address-widget">
+                              <li>
+                                  <i class="flaticon-location"></i>
+                                  <div class="desc">Institute of Nutrition and Food Science, University of Dhaka, Bangladesh.</div>
+                              </li>
+                              <li>
+                                  <i class="flaticon-call"></i>
+                                  <div class="desc">
+                                     <a href="tel:(+880)">(+880)</a>
+                                  </div>
+                              </li>
+                              <li>
+                                  <i class="flaticon-email"></i>
+                                  <div class="desc">
+                                      <a href="mailto:support@rstheme.com">infsaa.du@gmail.com</a>
+                                  </div>
+                              </li>
+                          </ul> -->
+                      </div>
+                      <div class="col-lg-3 col-md-12 col-sm-12 pl-50 md-pl-15 footer-widget md-mb-50">
+                          <!-- <h3 class="widget-title">Courses</h3>
+                          <ul class="site-map">
+                              <li><a href="#">Courses</a></li>
+                              <li><a href="#">Course Two</a></li>
+                              <li><a href="#">Single Course</a></li>
+                              <li><a href="#">Profile</a></li>
+                              <li><a href="#">Login/Register</a></li>
+                          </ul> -->
+                      </div>
+                      <div class="col-lg-3 col-md-12 col-sm-12 footer-widget">
+                          <h3 class="widget-title">Address</h3>
+                          <ul class="address-widget">
+                              <li>
+                                  <i class="flaticon-location"></i>
+                                  <div class="desc">Institute of Nutrition and Food Science, University of Dhaka, Bangladesh.</div>
+                              </li>
+                              <li>
+                                  <i class="flaticon-call"></i>
+                                  <div class="desc">
+                                     <a href="tel:(+880)">(+880)</a>
+                                  </div>
+                              </li>
+                              <li>
+                                  <i class="flaticon-email"></i>
+                                  <div class="desc">
+                                      <a href="mailto:support@rstheme.com">infsaa.du@gmail.com</a>
+                                  </div>
+                              </li>
+                          </ul>
+
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="footer-bottom">
+              <div class="container">
+                  <div class="row y-middle">
+                      <div class="col-lg-6 md-mb-20">
+                          <div class="copyright">
+                              <p>&copy; 2024 All Rights Reserved. Developed and Maintained By <a href="http://b2bsolver.com/">B2B Solver Ltd.</a></p>
+                          </div>
+                      </div>
+                      <div class="col-lg-6 text-end md-text-start">
+                          <ul class="copy-right-menu">
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/mision_vision">Mision & Vision</a></li>
+                            <li><a href="/contact">Contact</a></li>
+                            <li><a href="/admin">Admin Log-in</a></li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        </footer>
+        <!-- Footer End -->
+
+		<!-- start scrollUp  -->
+		<div id="scrollUp" class="orange-color">
+			<i class="fa fa-angle-up"></i>
+		</div>
+		<!-- End scrollUp  -->
+
+		<!-- Search Modal Start -->
+        <div class="modal fade search-modal" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+            <button type="button" class="close" data-bs-dismiss="modal">
+              <span class="flaticon-cross"></span>
+            </button>
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="search-block clearfix">
+                        <form>
+                            <div class="form-group">
+                                <input class="form-control" placeholder="Search Here..." type="text">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Search Modal End -->
+
+		<!-- modernizr js -->
+    <script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}"></script>
+    <!-- jquery latest version -->
+    <script src="{% static 'assets/js/jquery.min.js' %}"></script>
+    <!-- Bootstrap v5.0.2 js -->
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <!-- Menu js -->
+    <script src="{% static 'assets/js/rsmenu-main.js' %}"></script>
+    <!-- op nav js -->
+    <script src="{% static 'assets/js/jquery.nav.js' %}"></script>
+    <!-- owl.carousel js -->
+    <script src="{% static 'assets/js/owl.carousel.min.js' %}"></script>
+    <!-- Slick js -->
+    <script src="{% static 'assets/js/slick.min.js' %}"></script>
+    <!-- isotope.pkgd.min js -->
+    <script src="{% static 'assets/js/isotope.pkgd.min.js' %}"></script>
+    <!-- imagesloaded.pkgd.min js -->
+    <script src="{% static 'assets/js/imagesloaded.pkgd.min.js' %}"></script>
+    <!-- wow js -->
+    <script src="{% static 'assets/js/wow.min.js' %}"></script>
+    <!-- Skill bar js -->
+    <script src="{% static 'assets/js/skill.bars.jquery.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.counterup.min.js' %}"></script>
+    <!-- counter top js -->
+    <script src="{% static 'assets/js/waypoints.min.js' %}"></script>
+    <!-- video js -->
+    <script src="{% static 'assets/js/jquery.mb.YTPlayer.min.js' %}"></script>
+    <!-- magnific popup js -->
+    <script src="{% static 'assets/js/jquery.magnific-popup.min.js' %}"></script>
+    <!-- plugins js -->
+    <script src="{% static 'assets/js/plugins.js' %}"></script>
+    <!-- contact form js -->
+    <script src="{% static 'assets/js/contact.form.js' %}"></script>
+    <!-- main js -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+</html>

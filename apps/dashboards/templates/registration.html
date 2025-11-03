@@ -1,0 +1,632 @@
+{% include "header.html" %}
+<link rel="stylesheet" type="text/css" href="{% static 'assets/css/select2.min.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<style>
+  /*custom font*/
+@import url(https://fonts.googleapis.com/css?family=Montserrat);
+
+
+/*form styles*/
+#msform {
+    text-align: center;
+    position: relative;
+    margin-top: 30px;
+}
+
+#msform fieldset {
+    background: white;
+    border: 0 none;
+    border-radius: 0px;
+    box-shadow: 0 0 15px 1px rgba(0, 0, 0, 0.4);
+    padding: 20px 30px;
+    box-sizing: border-box;
+    width: 80%;
+    margin: 0 10%;
+
+    /*stacking fieldsets above each other*/
+    position: relative;
+}
+
+/*Hide all except first fieldset*/
+#msform fieldset:not(:first-of-type) {
+    display: none;
+}
+
+/*inputs*/
+#msform input, #msform textarea {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 0px;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: montserrat;
+    color: #2C3E50;
+    font-size: 13px;
+}
+
+#msform input:focus, #msform textarea:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    border: 1px solid #ff5421;
+    outline-width: 0;
+    transition: All 0.5s ease-in;
+    -webkit-transition: All 0.5s ease-in;
+    -moz-transition: All 0.5s ease-in;
+    -o-transition: All 0.5s ease-in;
+}
+
+/*buttons*/
+#msform .action-button {
+    width: 100px;
+    background: #ff5421;
+    font-weight: bold;
+    color: white;
+    border: 0 none;
+    border-radius: 25px;
+    cursor: pointer;
+    padding: 10px 5px;
+    margin: 10px 5px;
+}
+
+#msform .action-button:hover, #msform .action-button:focus {
+    box-shadow: 0 0 0 2px white, 0 0 0 3px #ff5421;
+}
+
+#msform .action-button-previous {
+    width: 100px;
+    background: #C5C5F1;
+    font-weight: bold;
+    color: white;
+    border: 0 none;
+    border-radius: 25px;
+    cursor: pointer;
+    padding: 10px 5px;
+    margin: 10px 5px;
+}
+
+#msform .action-button-previous:hover, #msform .action-button-previous:focus {
+    box-shadow: 0 0 0 2px white, 0 0 0 3px #C5C5F1;
+}
+
+/*headings*/
+.fs-title {
+    font-size: 18px;
+    text-transform: uppercase;
+    color: #2C3E50;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.fs-subtitle {
+    font-weight: normal;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/*progressbar*/
+#progressbar {
+    margin-bottom: 30px;
+    overflow: hidden;
+    /*CSS counters to number the steps*/
+    counter-reset: step;
+}
+
+#progressbar li {
+    list-style-type: none;
+    color: #2C3E50;
+    text-transform: uppercase;
+    font-size: 9px;
+    width: 33.33%;
+    float: left;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+#progressbar li:before {
+    content: counter(step);
+    counter-increment: step;
+    width: 24px;
+    height: 24px;
+    line-height: 26px;
+    display: block;
+    font-size: 12px;
+    color: #333;
+    background: white;
+    border-radius: 25px;
+    margin: 0 auto 10px auto;
+}
+
+/*progressbar connectors*/
+#progressbar li:after {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background: black;
+    position: absolute;
+    left: -50%;
+    top: 9px;
+    z-index: -1; /*put it behind the numbers*/
+}
+
+#progressbar li:first-child:after {
+    /*connector not needed before the first step*/
+    content: none;
+}
+
+/*marking active/completed steps green*/
+/*The number of the step and the connector before it = green*/
+#progressbar li.active:before, #progressbar li.active:after {
+    background: #ff5421;
+    color: white;
+}
+
+
+/* Not relevant to this form */
+.dme_link {
+    margin-top: 30px;
+    text-align: center;
+}
+.dme_link a {
+    background: #FFF;
+    font-weight: bold;
+    color: #ff5421;
+    border: 0 none;
+    border-radius: 25px;
+    cursor: pointer;
+    padding: 5px 25px;
+    font-size: 12px;
+}
+
+.dme_link a:hover, .dme_link a:focus {
+    background: #C5C5F1;
+    text-decoration: none;
+}
+
+.custom-select2 {
+  padding-left: 7px;
+  padding-top: 15px;
+  margin-bottom: 12px;
+  font-size: 14px !important;
+  height: 60px !important;
+  border-radius: -4px;
+  color: #ff5421;
+  text-align: left;
+}
+
+/* Customize the dropdown */
+.select2-container--default .select2-results__option {
+  font-size: 16px;      /* Font size of dropdown options */
+  padding: 8px;         /* Padding of dropdown options */
+}
+
+.select2-container--default .select2-selection--single {
+  border: 1px solid #ccc; /* Customize the border */
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  padding: 30px;
+  height: 26px;
+  position: absolute;
+  top: 1px;
+  right: -15px;
+  width: 20px;
+}
+
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  background-color: #ff5421;
+  color: white;
+}
+
+#profile-photo {
+  width: 100px;        /* Set a fixed width */
+  height: 100px;       /* Set a fixed height */
+  object-fit: cover;   /* Ensures the image maintains aspect ratio without stretching */
+  border-radius: 50%;  /* Makes the image round */
+  margin-bottom: 10px;
+  transition: transform 0.2s ease-in-out;
+}
+.photo:hover #profile-photo {
+  transform: scale(2); /* Make the image twice its size */
+}
+
+/* Container for styling */
+.job-search-container {
+  display: flex;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  margin: 20px 0;
+}
+
+/* Label styling */
+.job-search-label {
+  font-size: 16px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Checkbox styling */
+.job-search-checkbox {
+  margin-right: 10px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* Text styling */
+.checkbox-text {
+  font-size: 14px;
+  line-height: 1.2;
+  color: #666;
+  /* word-wrap: break-word; */
+}
+
+/* On hover, change the text color */
+.job-search-checkbox:hover + .checkbox-text {
+  color: #4CAF50;
+}
+
+</style>
+
+<div class="contact-page-section pt-120 pb-100 md-pt-70 md-pb-70">
+  <div class="container">
+    <h2 class="text-center">Member Registration</h2>
+<!-- MultiStep Form -->
+    <div class="row">
+      <div class="col-md-12 col-md-offset-3">
+          <form id="msform" action="{% url 'registration' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% comment %} {{ form.as_p }} {% endcomment %}
+            {% comment %} {{ form.non_field_errors }} {% endcomment %}
+              <!-- progressbar -->
+              <ul id="progressbar">
+                  <li class="active">Account Creation</li>
+                  <li>Academic and Professional Information</li>
+                  <li>Account Setup</li>
+              </ul>
+              <p>
+                {% if messages %}
+                <ul class="messages">
+                  {% for message in messages %}
+                    <li class="alert {{ message.tags }}">
+                      {{ message }}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              </p>
+              <!-- fieldsets -->
+              <fieldset>
+                  <h2 class="fs-title">Welcome.</h2>
+                  <h3 class="fs-subtitle">Please provide following information</h3>
+
+                  <h2 class="fs-title">
+                    Welcome to INFSAA Member Registration Portal.
+                  </h2>
+
+                  {% comment %} <input type="text" name="fname" placeholder="First Name"/>
+                  <input type="text" name="lname" placeholder="Last Name"/>
+                  <input type="text" name="phone" placeholder="Phone"/> {% endcomment %}
+                  <input type="button" name="next" class="next action-button" value="Next"/>
+              </fieldset>
+              <fieldset>
+                  <h2 class="fs-title">Basic Information</h2>
+                  <h3 class="fs-subtitle">Please provide following information</h3>
+                  <div class="photo">
+                    <img id="profile-photo" src="" alt="Profile Photo" />
+                  </div>
+                  <input type="email" id="email" name="email" placeholder="example@email.com" />
+                  <input type="text" id="f_name" name="full_name" placeholder="Full Name" />
+                  <input type="phone" placeholder="017XXXXXX34" name="mobile" id="mobile" />
+                  <input type="text" id="u_name" name="user_name" placeholder="User Name"/>
+                  <input type="password" name="password" placeholder="Password (Must be 8 Charecters)"/>
+                {% comment %} <input type="text" name="twitter" placeholder="Twitter"/>
+                <input type="text" name="facebook" placeholder="Facebook"/>
+                <input type="text" name="gplus" placeholder="Google Plus"/> {% endcomment %}
+                  <input type="button" name="previous" class="previous action-button-previous" value="Previous"/>
+                  <input type="button" name="next" class="next action-button" value="Next"/>
+
+              </fieldset>
+              <fieldset>
+                  <h2 class="fs-title">Create your account</h2>
+                  <h3 class="fs-subtitle">Fill in your credentials</h3>
+                                  {% comment %} <label class="form-label" for="du_session">Session</label> {% endcomment %}
+                  <select id="du_session" name="du_session" class="select2 mb-5" style="width: 100%">
+                    <option value="" disabled selected>Select Session</option>
+                    <option value="1997-98">1997-98 </option>
+                    <option value="1998-99">1998-99 </option>
+                    <option value="1999-00">1999-00 </option>
+                    <option value="2000-01">2000-01 </option>
+                    <option value="2001-02">2001-02 </option>
+                    <option value="2002-03">2002-03 </option>
+                    <option value="2003-04">2003-04 </option>
+                    <option value="2004-05">2004-05 </option>
+                    <option value="2005-06">2005-06 </option>
+                    <option value="2006-07">2006-07 </option>
+                    <option value="2007-08">2007-08 </option>
+                    <option value="2008-09">2008-09 </option>
+                    <option value="2009-10">2009-10 </option>
+                    <option value="2010-11">2010-11 </option>
+                    <option value="2011-12">2011-12 </option>
+                    <option value="2012-13">2012-13 </option>
+                    <option value="2013-14">2013-14 </option>
+                    <option value="2014-15">2014-15 </option>
+                    <option value="2015-16">2015-16 </option>
+                    <option value="2016-17">2016-17 </option>
+                    <option value="2017-18">2017-18 </option>
+                    <option value="2018-19">2018-19 </option>
+                    <option value="2019-20">2019-20 </option>
+                    <option value="2020-21">2020-21 </option>
+                    <option value="2022-23">2022-23 </option>
+                    <option value="2023-24">2023-24 </option>
+                  </select>
+                  {% comment %} <label for="gender"></label> {% endcomment %}
+                  <select id="degree_earned" name="degree_earned" class="select2 mb-5" style="width: 100%">
+                    <option value="" disabled selected>Select Degree</option>
+                    <option value="Graduation">Graduation</option>
+                    <option value="Masters">Masters(Only)</option>
+                    <option value="M.Phil">M.Phil</option>
+                    <option value="Ph.D">Ph.D</option>
+                  </select>
+
+                  {% comment %} <label class="form-label" for="reg_num">Registration Number</label> {% endcomment %}
+                  <input type="text" name="registration_number" id="registration_number" placeholder="Registration Number">
+
+                  {% comment %} <label class="form-label" for="hall">Attached Hall</label> {% endcomment %}
+                  <select id="hall" class="select2" name="hall" style="width: 100%">
+                    <option value="" disabled selected>Select Hall</option>
+                    <option value="Fazlul Huq Muslim Hall">Fazlul Huq Muslim Hall</option>
+                    <option value="Dr. Muhammad Shahidullah Hall">Dr. Muhammad Shahidullah Hall</option>
+                    <option value="Amar Ekushey Hall">Amar Ekushey Hall</option>
+                    <option value="Kabi Sufia Kamal Hall">Kabi Sufia Kamal Hall</option>
+                    <option value="Shamsun Nahar Hall">Shamsun Nahar Hall</option>
+                    <option value="Ruqayyah Hall">Ruqayyah Hall</option>
+                  </select>
+
+                  <input type="text" id="permanent_address" name="permanent_address" class="form-control" placeholder="Home Town" />
+
+                  <select id="employment_status" class="select2" style="width: 100%">
+                    <option value="" disabled selected>Employment Status</option>
+                    <option value="employed">Employed</option>
+                    <option value="unemployed">Unemployed</option>
+                  </select>
+
+
+                  <input type="text" id="designation" name="designation" class="form-control" placeholder="Designation" />
+                  <input type="text" id="organization" name="organization" class="form-control" placeholder="Organization Name" />
+                  <input type="text" id="present_address" name="present_address" class="form-control" placeholder="Workplace" />
+                  <input class="form-control" type="file" id="photo" name="photo">
+
+                  <div class="job-search-container">
+                    <label for="job_search" class="job-search-label">
+                        <input type="checkbox" id="job_search" name="job_search" class="job-search-checkbox">
+                        <span class="checkbox-text">Search New Job</span>
+                    </label>
+                  </div>
+                  {% comment %} <input type="text" name="email" placeholder="Email"/>
+                  <input type="password" name="pass" placeholder="Password"/>
+                  <input type="password" name="cpass" placeholder="Confirm Password"/> {% endcomment %}
+                  <input type="button" name="previous" class="previous action-button-previous" value="Previous"/>
+                  <input type="submit" class="submit action-button" value="Submit"/>
+              </fieldset>
+          </form>
+          <!-- link to designify.me code snippets -->
+          {% comment %} <div class="dme_link">
+              <p><a href="http://designify.me/code-snippets-js/" target="_blank">More Code Snippets</a></p>
+          </div> {% endcomment %}
+          <!-- /.link to designify.me code snippets -->
+      </div>
+    </div>
+<!-- /.MultiStep Form -->
+  </div>
+</div>
+
+
+{% include "footer.html" %}
+<script>
+$(document).ready(function() {
+  var BASE_URL = "{{ BASE_URL }}";
+  $('.select2').select2({
+    selectionCssClass: 'custom-select2'
+    // dropdownCssClass: 'custom-select2-dropdown'
+  });
+
+    //jQuery time
+var current_fs, next_fs, previous_fs; //fieldsets
+var left, opacity, scale; //fieldset properties which we will animate
+var animating; //flag to prevent quick multi-click glitches
+
+// IMPORTANT: Setup CSRF for ALL AJAX requests (Recommended)
+$.ajaxSetup({
+  beforeSend: function(xhr, settings) {
+      if (!/^(GET|HEAD|OPTIONS|TRACE)$/.test(settings.type) && !this.crossDomain) {  // Only for modifying requests (POST, PUT, DELETE, etc.)
+          xhr.setRequestHeader("X-CSRFToken", Cookies.get('csrftoken'));
+      }
+  }
+});
+
+
+$('#email').focusout(function() {
+  let email = $(this).val().trim(); // Get the email input value
+  console.log(email);
+
+  if (email !== '') {
+    $.ajax({
+        url: BASE_URL + `/profile/api/userdata/`, // Adjust API endpoint if needed
+        type: 'POST',
+        data: { email: email }, // Send email as a parameter
+        dataType: 'json',
+        success: function(response) {
+            if (response) {
+                console.log(response.received_data)
+                //console.log(response.received_data.name)
+                console.log(response.received_data.photo_url)
+                let photoUrl = response.received_data.photo_url || '';
+
+                $('#profile-photo').attr('src', photoUrl);
+                    // Hide or show the div based on whether there's a photo URL
+                    if (photoUrl === '') {
+                        $('.photo').hide(); // Hide the div if no photo URL
+                    } else {
+                        $('.photo').show(); // Show the div if photo URL is available
+                    }
+                $('#full_name').val(response.received_data.name || '');
+                $('#mobile').val(response.received_data.mobile || '');
+                $('#user').val(response.received_data.username || '');
+                $('#du_session').val(response.received_data.du_session || '');
+                $('#designation').val(response.received_data.designation || '');
+                $('#organization').val(response.received_data.organization || '');
+                $('#permanent_address').val(response.received_data.permanent_address || '');
+                $('#present_address').val(response.received_data.present_address || '');
+
+                $('#registration_number').val(response.received_data.registration_number || '');
+
+                $('#degree_earned').val(response.received_data.degree_earned || '').trigger('change');
+                if (!response.received_data.degree_earned) {
+                  $('#degree_earned').prop('selectedIndex', 0);
+                }
+
+                $('#hall').val(response.received_data.hall || '').trigger('change');
+
+                if (!response.received_data.hall) {
+                  $('#hall').prop('selectedIndex', 0); // Reset to the first option
+                }
+                $('#employment_status').val(response.received_data.employment_status || '').trigger('change');
+
+                if (!response.received_data.employment_status) {
+                  $('#employment_status').prop('selectedIndex', 0); // Reset to the first option
+                }
+                $('#du_session').val(response.received_data.du_session || '').trigger('change');
+
+                if (!response.received_data.du_session) {
+                      $('#du_session').prop('selectedIndex', 0); // Reset to the first option
+                    }
+                //alert('Member Profile Found!');
+
+            } else {
+                //alert('Member not found!');
+                console.log('not found')
+            }
+        },
+        error: function() {
+            //alert('Member not found!');
+            console.log('Member not found!');
+        }
+    });
+}
+});
+
+  $('.next').click(function () {
+    if (animating) return false;
+    animating = true;
+
+
+    current_fs = $(this).parent();
+    next_fs = $(this).parent().next();
+
+    //activate next step on progressbar using the index of next_fs
+    $('#progressbar li').eq($('fieldset').index(next_fs)).addClass('active');
+
+    //show the next fieldset
+    next_fs.show();
+    //hide the current fieldset with style
+    current_fs.animate(
+      { opacity: 0 },
+      {
+        step: function (now, mx) {
+          //as the opacity of current_fs reduces to 0 - stored in "now"
+          //1. scale current_fs down to 80%
+          scale = 1 - (1 - now) * 0.2;
+          //2. bring next_fs from the right(50%)
+          left = now * 50 + '%';
+          //3. increase opacity of next_fs to 1 as it moves in
+          opacity = 1 - now;
+          current_fs.css({
+            transform: 'scale(' + scale + ')',
+            position: 'absolute'
+          });
+          next_fs.css({ left: left, opacity: opacity });
+        },
+        duration: 800,
+        complete: function () {
+          current_fs.hide();
+          animating = false;
+        },
+        //this comes from the custom easing plugin
+        easing: 'easeInOutBack'
+      }
+    );
+  });
+
+  $('.previous').click(function () {
+    if (animating) return false;
+    animating = true;
+
+    current_fs = $(this).parent();
+    previous_fs = $(this).parent().prev();
+
+    //de-activate current step on progressbar
+    $('#progressbar li').eq($('fieldset').index(current_fs)).removeClass('active');
+
+    //show the previous fieldset
+    previous_fs.show();
+    //hide the current fieldset with style
+    current_fs.animate(
+      { opacity: 0 },
+      {
+        step: function (now, mx) {
+          //as the opacity of current_fs reduces to 0 - stored in "now"
+          //1. scale previous_fs from 80% to 100%
+          scale = 0.8 + (1 - now) * 0.2;
+          //2. take current_fs to the right(50%) - from 0%
+          left = (1 - now) * 50 + '%';
+          //3. increase opacity of previous_fs to 1 as it moves in
+          opacity = 1 - now;
+          current_fs.css({ left: left });
+          previous_fs.css({ transform: 'scale(' + scale + ')', opacity: opacity });
+        },
+        duration: 800,
+        complete: function () {
+          current_fs.hide();
+          animating = false;
+        },
+        //this comes from the custom easing plugin
+        easing: 'easeInOutBack'
+      }
+    );
+  });
+
+  $('.submit').click(function (event) {
+    //event.preventDefault(); // Prevent actual form submission
+
+    // Collect form data
+    var formData = {};
+    $('#msform').find('input, select, textarea').each(function() {
+        var name = $(this).attr('name');
+        var value = $(this).val();
+
+        if (name) {
+            formData[name] = value;
+        }
+    });
+
+    // Log the form data to the console
+    console.log(formData);
+
+    // You can submit the form programmatically if needed
+    $('#msform').submit();
+  });
+});
+
+
+</script>
+
+<script src="{% static 'assets/js/jquery.easing.min.js' %}"></script>
+<script src="{% static 'assets/js/select2.min.js' %}"></script>
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@3/dist/js.cookie.min.js"></script>

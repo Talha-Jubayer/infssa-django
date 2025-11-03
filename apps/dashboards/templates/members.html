@@ -1,0 +1,230 @@
+{% include "header.html" %}
+
+		<!-- Main content Start -->
+        <div class="main-content">
+            <!-- Breadcrumbs Start -->
+            <div class="rs-breadcrumbs breadcrumbs-overlay">
+                <div class="breadcrumbs-img">
+                  <img src="{% static 'assets/images/breadcrumbs/2.jpg' %}" alt="Breadcrumbs Image">
+                </div>
+                <div class="breadcrumbs-text white-color">
+                    <h1 class="page-title">Members</h1>
+                    <ul>
+                        <li>
+                            <a class="active" href="/">Home</a>
+                        </li>
+                        <li>Members</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Breadcrumbs End -->
+
+
+            <!-- Team Section Start -->
+            <div id="rs-team" class="rs-team style1 inner-style orange-color pt-94 pb-100 md-pt-64 md-pb-70 gray-bg">
+              <div class="container">
+                  <div class="sec-title mb-50 md-mb-30 col-12 button-part">
+                      <div class="sub-title orange">Members Directory - <span id='count'>0</span> </div>
+                      {% comment %} <h2 class="title mb-0">Filters</h2> {% endcomment %}
+
+                      <div class="mb-10 btn-part">
+                          <a class="readon orange-btn transparent" href="{% url 'registration' %}">Register Now</a>
+                      </div>
+                  </div>
+
+
+
+                  <div class="row justify-content-center mb-3">
+                      <!-- Batch Filter -->
+                      <div class="col-md-4 col-lg-3 mb-3">
+                          <div class="member-sorting" id="batch">
+                              <select class="form-control">
+                                  <option value="" selected>Select Session</option>
+                                  <option value="2023-24">2023-24</option>
+                                  <option value="2022-23">2022-23</option>
+                                  <option value="2021-22">2021-22</option>
+                                  <option value="2020-21">2020-21</option>
+                                  <option value="2019-20">2019-20</option>
+                                  <option value="2018-19">2018-19</option>
+                                  <option value="2017-18">2017-18</option>
+                                  <option value="2016-17">2016-17</option>
+                                  <option value="2015-16">2015-16</option>
+                                  <option value="2014-15">2014-15</option>
+                                  <option value="2013-14">2013-14</option>
+                                  <option value="2012-13">2012-13</option>
+                                  <option value="2011-12">2011-12</option>
+                                  <option value="2010-11">2010-11</option>
+                                  <option value="2009-10">2009-10</option>
+                                  <option value="2008-09">2008-09</option>
+                                  <option value="2007-08">2007-08</option>
+                                  <option value="2006-07">2006-07</option>
+                                  <option value="2005-06">2005-06</option>
+                                  <option value="2004-05">2004-05</option>
+                                  <option value="2003-04">2003-04</option>
+                                  <option value="2002-03">2002-03</option>
+                                  <option value="2001-02">2001-02</option>
+                                  <option value="2000-01">2000-01</option>
+                                  <option value="1999-00">1999-00</option>
+                                  <option value="1998-99">1998-99</option>
+                                  <option value="1997-98">1997-98</option>
+                              </select>
+                          </div>
+                      </div>
+
+                      <!-- Blood Group Filter -->
+                      <div class="col-md-4 col-lg-3 mb-3">
+                          <div class="member-sorting" id="bloodGroup">
+                              <select class="form-control">
+                                  <option value="" selected>Select Blood Group</option>
+                                  <option value="A+">A+</option>
+                                  <option value="A-">A-</option>
+                                  <option value="B+">B+</option>
+                                  <option value="B-">B-</option>
+                                  <option value="AB+">AB+</option>
+                                  <option value="AB-">AB-</option>
+                                  <option value="O+">O+</option>
+                                  <option value="O-">O-</option>
+                              </select>
+                          </div>
+                      </div>
+                      <!-- Submit Button -->
+                      <div class="col-lg-4 text-center">
+                          <button class="btn readon orange-btn transparent" id="batchSelector">Filter</button>
+                      </div>
+                  </div>
+              </div>
+
+                  <div class="content-part mt-100" style="display: flex; justify-content: center;">
+                    <h2 class="name" style="margin-left: 0; color: #ff5421">Please Select a Session to view Members</h2>
+                  </div>
+
+                  <div class="row" id="members_directory">
+                    <div class="col-lg-4 col-sm-6 mb-30">
+                    </div>
+                  </div>
+
+                  <!-- <div class="pagenav-link orange-color text-center">
+                      <ul>
+                          <li>1</li>
+                          <li><a href="#">2</a></li>
+                          <li><a href="#"><i class="flaticon-next"></i></a></li>
+                      </ul>
+                  </div> -->
+              </div>
+          </div>
+            <!-- Team Section End -->
+        </div>
+        <!-- Main content End -->
+
+
+{% include "footer.html" %}
+
+    <script>
+      $(document).ready(function() {
+          function loadProfiles(selectedBatch,selectedBloodGroup) {
+              var BASE_URL = "{{ BASE_URL }}";  // Use Django template variable here
+              console.log(BASE_URL);
+              $.ajax({
+                  url: BASE_URL + '/profile/api/userProfiles/',
+                  type: 'GET',
+                  dataType: 'json',
+                  data: {
+                      format: 'json',
+                      du_session: selectedBatch,
+                      blood_group: selectedBloodGroup
+                  },
+                  success: function(response) {
+                      var details = response;
+                      console.log(response);
+                      // Clear the members directory before populating
+                      $("#members_directory").empty();
+
+                      if (selectedBatch) {
+                        $(".content-part").hide();
+                      } else {
+                          $(".content-part").show();
+                      }
+
+                      // Iterate through the response and dynamically build the content
+                      response.forEach(function(row) {
+                          var total= response.length
+                          $('#count').text(total);
+                          console.log(total)
+                          var ImgUrl = "{% static 'assets/images/team/icon/3.png' %}";
+                          if (row.gender == 'Female') {
+                              ImgUrl = "{% static 'assets/images/team/icon/2.png' %}";
+                          }
+                          if (row.photo != null && row.photo !== '') {
+                              ImgUrl = row.photo;
+                          }
+                          if (ImgUrl.startsWith('http://')) {
+                              ImgUrl = ImgUrl.replace('http://infsaa.org:5050', 'https://infsaa.org');
+                          }
+                          row.name = row.full_name || '-';
+                          row.designation = row.designation || '-';
+                          row.organization = row.organization || '-';
+                          // row.infs_batch = row.infs_batch || '-';
+                          row.du_session = row.du_session || '-';
+                          row.email = row.email || '-';
+                          //row.blood_group = row.blood_group || '-';
+                          row.address = row.address || '-';
+                          row.degree_earned = row.degree_earned || '-';
+
+                          // Create a new div for each row
+                          const newDiv = `
+                          <div class="col-lg-4 col-sm-6 mb-30">
+                              <div class="team-item">
+                                  <img src="${ImgUrl}">
+                                  <div class="content-part">
+                                      <h4 class="name">${row.name}</h4>
+                                      <span class="designation"><b>${row.designation}, ${row.organization}</b></span>
+                                      <span class="designation">${row.du_session}</span>
+                                      <span class="designation">${row.email}</span>
+                                      <ul class="social-links members-btn">
+                                          <a href="single_profile/?userId=${row.id}">View Profile</a>
+                                      </ul>
+                                  </div>
+                              </div>
+                          </div>
+                          `;
+
+                          // Append the new div to the members directory
+                          $("#members_directory").append(newDiv);
+                      });
+                  },
+                  error: function(xhr, status, error) {
+                      // Clear the members directory
+                  $("#members_directory").empty();
+
+                  // Display a user-friendly error message in the members directory
+                  const errorMessage = `
+                  <div class="col-12">
+                      <div class="alert alert-danger" role="alert">
+                          <strong>Error:</strong> Failed to load profiles. Please try again later.
+                      </div>
+                  </div>
+                  `;
+
+                  // Append the error message to the members directory
+                  $("#members_directory").append(errorMessage);
+                      console.error('Error fetching data: ', error);
+                  }
+
+              });
+          }
+
+          // Initially load profiles without any filter
+         // loadProfiles('','');
+
+          // Listen for changes in the dropdown and reload profiles accordingly
+          $('#batchSelector').click(function() {
+              $("#members_directory").empty();
+              // Get the selected batch value
+              var selectedBatch = $('#batch select').val();
+              var selectedBloodGroup = $('#bloodGroup select').val();
+            // Call the function to load profiles based on the selected batch and blood group
+            loadProfiles(selectedBatch, selectedBloodGroup);
+        });
+      });
+
+    </script>
